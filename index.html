@@ -3,46 +3,96 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>창원경일고 학생부 시리즈</title>
+<title>창원경일고 학생부 작성 지원</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#1B1A17">
 <style>
-:root{--ink:#1B1A17;--ink3:#7D786D;--red:#B5321E;--green:#1E5B45;--bg:#F1EEE6;
+:root{--ink:#1B1A17;--ink2:#4A4740;--ink3:#7D786D;--red:#B5321E;--green:#1E5B45;--bg:#F1EEE6;--line:#DAD4C6;--hl:#F5D76E;
   --head:"Nanum Myeongjo","나눔명조","AppleMyungjo","Batang","바탕","Noto Serif KR","Noto Serif CJK KR",serif;
   --sans:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕","Noto Sans KR",sans-serif}
 *{box-sizing:border-box}
-html,body{height:100%}
-body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--bg);word-break:keep-all;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(28px,6vh,56px);padding:32px 16px;text-align:center;
+html,body{min-height:100%}
+body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--bg);word-break:keep-all;min-height:100vh;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(22px,4.5vh,40px);padding:32px 16px;text-align:center;
   background-image:radial-gradient(rgba(27,26,23,.07) 1px,transparent 1px);background-size:22px 22px}
 .top small{display:block;font-size:.8rem;letter-spacing:.18em;font-weight:800;color:var(--ink3)}
 h1{font-family:var(--head);font-size:clamp(1.8rem,6vw,3rem);margin:.3em 0 0;letter-spacing:-.03em}
+/* 검색 */
+.find{width:min(560px,100%)}
+.find form{display:flex;background:#fff;border:2px solid var(--ink);border-radius:999px;overflow:hidden;box-shadow:0 12px 26px -18px rgba(27,26,23,.6)}
+.find input{flex:1;min-width:0;border:0;background:transparent;font:inherit;font-size:1.02rem;padding:13px 18px;outline:none}
+.find button{border:0;background:var(--ink);color:#fff;font:inherit;font-weight:800;padding:0 20px;cursor:pointer}
+.res{display:none;margin-top:10px;gap:8px;justify-content:center;flex-wrap:wrap}
+.res.on{display:flex}
+.res a{text-decoration:none;font-weight:800;font-size:.92rem;border-radius:999px;padding:7px 16px;border:2px solid;background:#fff}
+.res a.g{color:var(--red);border-color:var(--red)}.res a.c{color:var(--green);border-color:var(--green)}
+.res a.rec{color:#fff}.res a.g.rec{background:var(--red)}.res a.c.rec{background:var(--green)}
+.res small{flex-basis:100%;color:var(--ink3);font-size:.8rem}
+.chips{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.chips button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:3px 12px;font:inherit;font-size:.82rem;font-weight:700;color:var(--ink2);cursor:pointer}
+.chips button:hover{border-color:var(--ink)}
+/* 원 */
 .doors{display:flex;gap:clamp(18px,6vw,72px);justify-content:center;flex-wrap:wrap}
-.door{--d:clamp(220px,26vw,300px);width:var(--d);height:var(--d);flex-shrink:0;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
-  text-decoration:none;color:#fff;box-shadow:0 26px 40px -22px rgba(27,26,23,.65),inset 0 0 0 8px rgba(255,255,255,.14);
-  transition:transform .2s,box-shadow .2s;padding:14px}
+.door{--d:clamp(220px,24vw,290px);width:var(--d);height:var(--d);flex-shrink:0;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+  text-decoration:none;color:#fff;box-shadow:0 26px 40px -22px rgba(27,26,23,.65),inset 0 0 0 8px rgba(255,255,255,.14);transition:transform .2s,box-shadow .2s;padding:14px}
 .door:hover,.door:focus-visible{transform:scale(1.05);box-shadow:0 32px 48px -22px rgba(27,26,23,.75),inset 0 0 0 8px rgba(255,255,255,.25)}
-.door:focus-visible{outline:4px solid var(--ink);outline-offset:6px}
+.door:focus-visible,.find button:focus-visible,.res a:focus-visible{outline:4px solid var(--ink);outline-offset:6px}
 .guide{background:var(--red)}.craft{background:var(--green)}
-.door i{font-style:normal;font-family:var(--head);font-size:clamp(1.3rem,4vw,2rem);opacity:.85}
-.door b{font-family:var(--head);font-size:clamp(1.15rem,4.4vw,2rem);line-height:1.2}
-.door span{font-size:clamp(.78rem,2.6vw,1rem);opacity:.92}
-.door em{font-style:normal;font-weight:800;font-size:clamp(.8rem,2.6vw,1rem);margin-top:4px;border:1.5px solid rgba(255,255,255,.7);border-radius:999px;padding:2px 14px}
-footer{font-size:.76rem;color:var(--ink3)}
-@media(max-width:560px){.doors{flex-direction:column;align-items:center}.door{--d:min(64vw,250px)}.door b{font-size:1.45rem}.door span,.door em{font-size:.9rem}.door i{font-size:1.4rem}}
+.door i{font-style:normal;font-family:var(--head);font-size:clamp(1.3rem,3.6vw,2rem);opacity:.85}
+.door b{font-family:var(--head);font-size:clamp(1.15rem,3.6vw,1.9rem);line-height:1.2}
+.door span{font-size:clamp(.8rem,2.4vw,1rem);opacity:.92}
+.door em{font-style:normal;font-weight:800;font-size:clamp(.8rem,2.4vw,1rem);margin-top:4px;border:1.5px solid rgba(255,255,255,.7);border-radius:999px;padding:2px 14px}
+footer{font-size:.78rem;color:var(--ink3);display:grid;gap:4px}
+footer a{color:var(--ink2);font-weight:700}
+@media(max-width:560px){.doors{flex-direction:column;align-items:center}.door{--d:min(64vw,240px)}.door b{font-size:1.45rem}.door span,.door em{font-size:.9rem}.door i{font-size:1.4rem}}
 @media(prefers-reduced-motion:reduce){.door{transition:none}}
 </style>
 </head>
 <body>
-<div class="top"><small>창원경일고 · 교원용 학생부 시리즈</small><h1>어디로 들어갈까요?</h1></div>
+<div class="top"><small>창원경일고 · 학생부 작성 지원</small><h1>어디로 들어갈까요?</h1></div>
+
+<div class="find">
+  <form id="f" role="search"><label for="q" style="position:absolute;left:-9999px">검색</label><input id="q" type="search" placeholder="궁금한 것을 적어 보세요 (예: 대회명, 조용한 학생)" autocomplete="off"><button type="submit">찾기</button></form>
+  <div class="res" id="res" aria-live="polite"></div>
+  <div class="chips" id="chips"></div>
+</div>
+
 <nav class="doors" aria-label="사이트 선택">
-  <a class="door guide" id="g" href="https://mathlhk15-glitch.github.io/2026-record-guide/"><i>①</i><b>학생부<br>기재 길라잡이</b><span>어떻게 적어야 하나</span><em>들어가기</em></a>
-  <a class="door craft" id="c" href="https://mathlhk15-glitch.github.io/2026-record-workshop/"><i>②</i><b>경일<br>기록 공방</b><span>무엇을 적어야 하나</span><em>들어가기</em></a>
+  <a class="door guide" id="g" href="#"><i>①</i><b>학생부<br>기재 길라잡이</b><span>어떻게 적어야 하나</span><em>들어가기</em></a>
+  <a class="door craft" id="c" href="#"><i>②</i><b>경일<br>기록 공방</b><span>무엇을 적어야 하나</span><em>들어가기</em></a>
 </nav>
-<footer>2026학년도 · 창원경일고등학교</footer>
+
+<footer>
+  <div>이 주소를 즐겨찾기에 등록해 두고, 막힐 때 사전처럼 찾아 쓰세요.</div>
+  <div id="fb"></div>
+</footer>
+
 <script>
-/* 주소가 바뀌면 위 두 <a>의 href만 고치세요. 키보드 1·2로도 들어갈 수 있습니다. */
-document.addEventListener("keydown",function(e){if(e.key==="1")location.href=document.getElementById("g").href;if(e.key==="2")location.href=document.getElementById("c").href});
+(function(){
+  /* ===== 설정 — 주소가 바뀌면 여기만 고치세요 ===== */
+  var SITES={guide:"https://mathlhk15-glitch.github.io/2026-record-guide/",craft:"https://mathlhk15-glitch.github.io/2026-record-workshop/"};
+  var FEEDBACK=""; /* 의견·오류 제보 구글 설문 주소 (비우면 메신저 안내) */
+  var CONTACT="진로진학상담부";
+
+  var $=function(s){return document.querySelector(s)};
+  $("#g").href=SITES.guide;$("#c").href=SITES.craft;
+  $("#fb").innerHTML=FEEDBACK?'불편한 점·추가할 내용: <a href="'+FEEDBACK+'" target="_blank" rel="noopener">의견 보내기 ↗</a>':"불편한 점·추가할 내용은 "+CONTACT+"에 교내 메신저로 알려 주세요.";
+
+  /* 검색어로 어느 쪽이 더 맞을지 추천 (① 규정·표기·글자 수 / ② 무엇을·어떻게 관찰·사례) */
+  var G=/(써도|되나|되는|가능|금지|불가|기재|입력|표기|영어|영문|약어|대회|수상|기관|대학명|강사|글자|바이트|자수|분량|출결|결석|지각|봉사|시간|개근|누가|정정|마감|나이스|자율동아리|스포츠클럽|임원|방과후|소논문|연구보고서|독서|도서명|본교 기준|개정|2026|특수문자|따옴표)/;
+  var C=/(무엇|뭘|뭐|어떻게 쓰|표현|서술어|동사|사례|예시|관찰|근거|메모|조용|소극|발표|평범|어려움|부진|우수|심화|탐구|자기평가서|진로|행발|성장|변화|교과별|수학|국어|영어 세특|과학|사회|실습|써 보기|초임|처음|대학|평가|학종|역량)/;
+  function go(k,q){return SITES[k]+"#/search?q="+encodeURIComponent(q)}
+  function find(q){q=(q||"").trim();var box=$("#res");if(!q){box.classList.remove("on");box.innerHTML="";return}
+    var g=G.test(q),c=C.test(q),rec=g&&!c?"guide":c&&!g?"craft":"";
+    box.innerHTML='<a class="g'+(rec==="guide"?" rec":"")+'" href="'+go("guide",q)+'">① 길라잡이에서 찾기</a><a class="c'+(rec==="craft"?" rec":"")+'" href="'+go("craft",q)+'">② 기록 공방에서 찾기</a><small>'+(rec==="guide"?"규정·표기 질문으로 보여 ①을 먼저 권합니다.":rec==="craft"?"무엇을 쓸지에 관한 질문으로 보여 ②를 먼저 권합니다.":"두 곳 모두 찾아보세요. 규정은 ①, 쓸 내용은 ②에 있습니다.")+"</small>";
+    box.classList.add("on");var a=box.querySelector(".rec")||box.querySelector("a");if(a)a.focus()}
+  $("#f").addEventListener("submit",function(e){e.preventDefault();find($("#q").value)});
+  var CH=["대회명 써도 되나요","글자 수","조용한 학생","자기평가서","행발","소논문"];
+  $("#chips").innerHTML=CH.map(function(c){return '<button type="button">'+c+"</button>"}).join("");
+  $("#chips").addEventListener("click",function(e){var b=e.target.closest("button");if(b){$("#q").value=b.textContent;find(b.textContent)}});
+  document.addEventListener("keydown",function(e){if(/input|textarea|select/i.test((document.activeElement||{}).tagName||""))return;
+    if(e.key==="1")location.href=SITES.guide;if(e.key==="2")location.href=SITES.craft;if(e.key==="/"){e.preventDefault();$("#q").focus()}});
+})();
 </script>
 </body>
 </html>
