@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>창원경일고 학생부 시리즈</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1B1A17">
+<style>
+:root{--ink:#1B1A17;--ink3:#7D786D;--red:#B5321E;--green:#1E5B45;--bg:#F1EEE6;
+  --head:"Nanum Myeongjo","나눔명조","AppleMyungjo","Batang","바탕","Noto Serif KR","Noto Serif CJK KR",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕","Noto Sans KR",sans-serif}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--bg);word-break:keep-all;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(28px,6vh,56px);padding:32px 16px;text-align:center;
+  background-image:radial-gradient(rgba(27,26,23,.07) 1px,transparent 1px);background-size:22px 22px}
+.top small{display:block;font-size:.8rem;letter-spacing:.18em;font-weight:800;color:var(--ink3)}
+h1{font-family:var(--head);font-size:clamp(1.8rem,6vw,3rem);margin:.3em 0 0;letter-spacing:-.03em}
+.doors{display:flex;gap:clamp(18px,6vw,72px);justify-content:center;flex-wrap:wrap}
+.door{--d:clamp(220px,26vw,300px);width:var(--d);height:var(--d);flex-shrink:0;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+  text-decoration:none;color:#fff;box-shadow:0 26px 40px -22px rgba(27,26,23,.65),inset 0 0 0 8px rgba(255,255,255,.14);
+  transition:transform .2s,box-shadow .2s;padding:14px}
+.door:hover,.door:focus-visible{transform:scale(1.05);box-shadow:0 32px 48px -22px rgba(27,26,23,.75),inset 0 0 0 8px rgba(255,255,255,.25)}
+.door:focus-visible{outline:4px solid var(--ink);outline-offset:6px}
+.guide{background:var(--red)}.craft{background:var(--green)}
+.door i{font-style:normal;font-family:var(--head);font-size:clamp(1.3rem,4vw,2rem);opacity:.85}
+.door b{font-family:var(--head);font-size:clamp(1.15rem,4.4vw,2rem);line-height:1.2}
+.door span{font-size:clamp(.78rem,2.6vw,1rem);opacity:.92}
+.door em{font-style:normal;font-weight:800;font-size:clamp(.8rem,2.6vw,1rem);margin-top:4px;border:1.5px solid rgba(255,255,255,.7);border-radius:999px;padding:2px 14px}
+footer{font-size:.76rem;color:var(--ink3)}
+@media(max-width:560px){.doors{flex-direction:column;align-items:center}.door{--d:min(64vw,250px)}.door b{font-size:1.45rem}.door span,.door em{font-size:.9rem}.door i{font-size:1.4rem}}
+@media(prefers-reduced-motion:reduce){.door{transition:none}}
+</style>
+</head>
+<body>
+<div class="top"><small>창원경일고 · 교원용 학생부 시리즈</small><h1>어디로 들어갈까요?</h1></div>
+<nav class="doors" aria-label="사이트 선택">
+  <a class="door guide" id="g" href="https://mathlhk15-glitch.github.io/2026-record-guide/"><i>①</i><b>학생부<br>기재 길라잡이</b><span>어떻게 적어야 하나</span><em>들어가기</em></a>
+  <a class="door craft" id="c" href="https://mathlhk15-glitch.github.io/2026-record-workshop/"><i>②</i><b>경일<br>기록 공방</b><span>무엇을 적어야 하나</span><em>들어가기</em></a>
+</nav>
+<footer>2026학년도 · 창원경일고등학교</footer>
+<script>
+/* 주소가 바뀌면 위 두 <a>의 href만 고치세요. 키보드 1·2로도 들어갈 수 있습니다. */
+document.addEventListener("keydown",function(e){if(e.key==="1")location.href=document.getElementById("g").href;if(e.key==="2")location.href=document.getElementById("c").href});
+</script>
+</body>
+</html>
